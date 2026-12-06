@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body { background: #050408; color: #e9e6f7; }
+body { font-family: var(--font-body), system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+.glass {
+  background: linear-gradient(180deg, rgba(139,61,255,.08), rgba(59,107,255,.04));
+  border: 1px solid rgba(181,123,255,.16);
+  backdrop-filter: blur(10px);
+}
+.btn-primary {
+  background: linear-gradient(135deg, #8b3dff, #3b6bff);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 10px 30px -10px rgba(139,61,255,.7);
+  transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+}
+.btn-primary:hover { filter: brightness(1.1); box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 14px 38px -10px rgba(139,61,255,.9); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary:disabled { opacity: .55; cursor: not-allowed; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(181,123,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(181,123,255,.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+*:focus-visible { outline: 2px solid #b57bff; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
